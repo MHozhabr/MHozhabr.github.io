@@ -1,368 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Motahareh Hozhabr Yousefi | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      /* Light Mode Defaults */
-      --primary: #6a0dad;
-      --secondary: #b57edc;
-      --dark: #333;
-      --light: #f9f9f9;
-      --white: #fff;
-      --off-white: #f0f0f0;
-      --card-bg: var(--white);
-      --text-color: var(--dark);
-      --header-text: var(--white);
-      --accent1: #8a2be2;
-      --accent2: #9370db;
-      --accent3: #d8bfd8;
-      --shadow: rgba(0,0,0,0.05);
-      --shadow-hover: rgba(0,0,0,0.1);
-    }
-
-    /* Dark Mode Variables */
-    .dark-mode {
-      --dark: #f0f0f0;
-      --light: #121212;
-      --white: #1e1e1e;
-      --off-white: #2d2d2d;
-      --card-bg: #252525;
-      --text-color: var(--dark);
-      --header-text: var(--dark);
-      --shadow: rgba(0,0,0,0.3);
-      --shadow-hover: rgba(0,0,0,0.5);
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: var(--header-text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      transition: background-color 0.3s, color 0.3s;
-    }
-
-    /* --- Dark Mode Toggle Button with SVG --- */
-    #theme-toggle {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        background: rgba(255, 255, 255, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        color: var(--header-text); /* Inherit color for SVG */
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.3s, transform 0.2s;
-        z-index: 10;
-        padding: 0; /* Reset padding */
-    }
-
-    #theme-toggle:hover {
-        background: rgba(255, 255, 255, 0.3);
-        transform: scale(1.1);
-    }
-
-    .dark-mode #theme-toggle {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: var(--header-text); /* Inherit color for SVG */
-    }
-
-    .dark-mode #theme-toggle:hover {
-        background: rgba(255, 255, 255, 0.2);
-    }
-
-    /* Style SVG icons */
-    .theme-icon {
-        width: 20px;
-        height: 20px;
-        fill: currentColor; /* SVG color follows text color */
-        display: none; /* Hide by default */
-    }
-
-    /* Show the correct icon based on mode and class */
-    #sun-icon { display: none; } /* Sun hidden by default (light mode) */
-    #moon-icon { display: block; } /* Moon shown by default (light mode) */
-
-    .dark-mode #sun-icon { display: block; } /* Sun shown in dark mode */
-    .dark-mode #moon-icon { display: none; } /* Moon hidden in dark mode */
-    /* --- End Dark Mode Toggle Button with SVG --- */
-
-
-    .shapes {
-        position: fixed; /* Fixed position to cover entire viewport */
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        z-index: 0;
-    }
-
-    .shape {
-        position: absolute;
-        border-radius: 50%;
-        opacity: 0.3;
-    }
-
-    .shape:nth-child(1) {
-        width: 200px;
-        height: 200px;
-        background: var(--accent1);
-        top: -50px;
-        left: 10%;
-        animation: float 15s infinite ease-in-out;
-    }
-
-    .shape:nth-child(2) {
-        width: 150px;
-        height: 150px;
-        background: var(--accent2);
-        bottom: -30px;
-        right: 15%;
-        animation: float 18s infinite ease-in-out reverse;
-    }
-
-    .shape:nth-child(3) {
-        width: 100px;
-        height: 100px;
-        background: var(--accent3);
-        top: 30%;
-        left: 5%;
-        animation: float 12s infinite ease-in-out;
-    }
-
-    .shape:nth-child(4) {
-        width: 250px;
-        height: 250px;
-        background: var(--accent2);
-        bottom: -80px;
-        left: 40%;
-        animation: float 20s infinite ease-in-out reverse;
-    }
-
-    .shape:nth-child(5) {
-        width: 120px;
-        height: 120px;
-        background: var(--accent1);
-        top: 10%;
-        right: 20%;
-        animation: float 14s infinite ease-in-out;
-    }
-
-    @keyframes float {
-        0% { transform: translate(0, 0) rotate(0deg); }
-        50% { transform: translate(20px, 20px) rotate(180deg); }
-        100% { transform: translate(0, 0) rotate(360deg); }
-    }
-
-    .content-area {
-        position: relative;
-        z-index: 1; /* Above shapes */
-        text-align: center;
-        width: 100%;
-        max-width: 800px; /* Limit width for better centering */
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
-
-    .nav-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr; /* 2 columns */
-        grid-template-rows: 1fr 1fr;   /* 2 rows */
-        gap: 20px;
-        max-width: 600px; /* Adjust max width as needed */
-        margin: 30px auto; /* Center the grid */
-    }
-
-    .nav-btn {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        height: 200px; /* Fixed height for squares */
-        background: var(--white);
-        color: var(--primary);
-        border-radius: 15px;
-        padding: 20px;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 10px var(--shadow);
-        border: 2px solid transparent; /* For hover effect */
-    }
-
-    .nav-btn:hover {
-        background: var(--primary);
-        color: var(--white);
-        transform: scale(1.05);
-        box-shadow: 0 6px 15px var(--shadow-hover);
-        border-color: var(--secondary);
-    }
-
-    .nav-btn h2 {
-        color: inherit; /* Use button's text color */
-        margin: 0; /* Remove default margin */
-        font-size: 1.8rem; /* Adjust size */
-    }
-
-    .nav-btn p {
-        margin-top: 10px; /* Space between title and description */
-        font-size: 1rem;
-        color: inherit;
-        opacity: 0.8;
-    }
-
-    footer {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: white;
-      text-align: center;
-      padding: 20px 20px;
-      margin-top: auto; /* Push footer to bottom */
-      width: 100%;
-      transition: background 0.3s; /* Smooth transition for mode switch */
-    }
-
-    footer a {
-      color: white;
-      margin: 0 10px;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s ease;
-    }
-
-    footer a:hover {
-      color: var(--accent3);
-      text-decoration: underline;
-    }
-
-    @media (max-width: 768px) {
-        h1 {
-            font-size: 2rem;
-        }
-        .nav-grid {
-            gap: 15px;
-            max-width: 400px;
-        }
-        .nav-btn {
-            height: 150px; /* Smaller height on mobile */
-            padding: 15px;
-        }
-        .nav-btn h2 {
-            font-size: 1.5rem;
-        }
-        .nav-btn p {
-            font-size: 0.9rem;
-        }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motahareh Hozhabr Yousefi | Portfolio</title>
+<meta name="description" content="Motahareh Hozhabr Yousefi, International Business and Logistics student and data analyst in the Helsinki area. Python, SQL, Power BI, SAP and supply chain. Looking for a summer 2027 placement.">
+<meta property="og:title" content="Motahareh Hozhabr Yousefi | Portfolio">
+<meta property="og:description" content="Motahareh Hozhabr Yousefi, International Business and Logistics student and data analyst in the Helsinki area. Python, SQL, Power BI, SAP and supply chain. Looking for a summer 2027 placement.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mhozhabr.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="topnav"><a class="brand" href="index.html">Motahareh Hozhabr Yousefi</a><a href="index.html" class="navlink active">Home</a><a href="about.html" class="navlink">About</a><a href="resume.html" class="navlink">Resume</a><a href="projects.html" class="navlink">Projects</a><a href="contact.html" class="navlink">Contact</a><button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"></button></nav>
+<header class="hero">
+<img class="profile-photo" alt="Motahareh Hozhabr Yousefi">
+<h1>Motahareh Hozhabr Yousefi</h1>
+<p><strong>International Business and Logistics student and data analyst, Helsinki area.</strong></p>
+<p>I study at Metropolia University of Applied Sciences and I am looking for a summer 2027 work placement. My first degree is in computer engineering, so I am comfortable with data, reporting tools and supply chain work.</p>
+<p><a class="btn" href="resume.html">View my resume</a><a class="btn" href="projects.html">See my projects</a></p>
+<div class="stats">
+<div class="stat"><strong>20%</strong>efficiency improvement found with SQL analysis in a university project</div>
+<div class="stat"><strong>Jan to May 2025</strong>data analyst and LinkedIn coordinator at IMIB Network Finland</div>
+<div class="stat"><strong>Excel and SQL</strong>large datasets for road planning at Guilan Ministry of Roads</div>
+<div class="stat"><strong>30 ECTS</strong>work placement to complete as part of my Metropolia degree</div>
+</div>
+</header>
 
-  <!-- Background Shapes -->
-  <div class="shapes">
-      <div class="shape"></div>
-      <div class="shape"></div>
-      <div class="shape"></div>
-      <div class="shape"></div>
-      <div class="shape"></div>
-  </div>
+<section>
+<h2>Start here</h2>
+<div class="grid">
+<a class="card" href="about.html"><h3>About Me</h3><p>My background in computer engineering, logistics and data work.</p></a>
+<a class="card" href="resume.html"><h3>My Resume</h3><p>Experience, education, skills and a downloadable CV.</p></a>
+<a class="card" href="projects.html"><h3>Projects</h3><p>Dictionary web app, data projects and earlier university work.</p></a>
+<a class="card" href="contact.html"><h3>Contact Me</h3><p>Email, LinkedIn and GitHub. I reply fastest by email.</p></a>
+</div>
+</section>
+<section>
+<h2>Skills</h2>
+<h3>Data</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">IBM SPSS</span></div>
+<h3>Logistics</h3><div class="chips"><span class="chip">SAP</span><span class="chip">Supply chain management</span><span class="chip">Purchasing simulation</span></div>
+<h3>Design and presentation</h3><div class="chips"><span class="chip">Figma</span><span class="chip">Photoshop</span><span class="chip">Canva</span><span class="chip">PowerPoint</span></div>
+</section>
 
-  <!-- Dark Mode Toggle Button -->
-  <button id="theme-toggle" title="Toggle Dark Mode">
-      <!-- Moon Icon (for light mode) -->
-      <svg id="moon-icon" class="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.4,13.7C20.6,13.9,19.8,14,19,14c-5,0-9-4-9-9c0-0.8,0.1-1.6,0.3-2.4c0.1-0.3,0-0.7-0.3-1 c-0.3-0.3-0.6-0.4-1-0.3C4.3,2.7,1,7.1,1,12c0,6.1,4.9,11,11,11c4.9,0,9.3-3.3,10.6-8.1c0.1-0.3,0-0.7-0.3-1 C22.1,13.7,21.7,13.6,21.4,13.7z"/></svg>
-      <!-- Sun Icon (for dark mode) -->
-      <svg id="sun-icon" class="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,9c1.7,0,3,1.3,3,3s-1.3,3-3,3s-3-1.3-3-3S10.3,9,12,9z M12,7c-2.8,0-5,2.2-5,5s2.2,5,5,5s5-2.2,5-5 S14.8,7,12,7z M2,13l2,0c0.6,0,1-0.4,1-1s-0.4-1-1-1l-2,0c-0.6,0-1,0.4-1,1S1.4,13,2,13z M20,13l2,0c0.6,0,1-0.4,1-1s-0.4-1-1-1l-2,0 c-0.6,0-1,0.4-1,1S19.4,13,20,13z M11,2v2c0,0.6,0.4,1,1,1s1-0.4,1-1V2c0-0.6-0.4-1-1-1S11,1.4,11,2z M11,20v2c0,0.6,0.4,1,1,1 s1-0.4,1-1v-2c0-0.6-0.4-1-1-1S11,19.4,11,20z M5.6,6.6l1.4,1.4C7.4,8.4,7.9,8.5,8.3,8.3c0.4-0.2,0.6-0.6,0.6-1l0-2 c0-0.6-0.4-1-1-1h-2c-0.6,0-1,0.4-1,1s0.4,1,1,1L5.6,6.6z M17.6,18.4L16.2,17c-0.4-0.4-0.9-0.5-1.3-0.3c-0.4,0.2-0.6,0.6-0.6,1l0,2 c0,0.6,0.4,1,1,1h2c0.6,0,1-0.4,1-1s-0.4-1-1-1L17.6,18.4z M17.6,5.6l1.4-1.4c0.4-0.4,0.4-1,0-1.4c-0.4-0.4-1-0.4-1.4,0 l-1.4,1.4c-0.4,0.4-0.4,1,0,1.4C16.6,6,17.2,6,17.6,5.6z M6.4,18.4L5,17c-0.4-0.4-1-0.4-1.4,0c-0.4,0.4-0.4,1,0,1.4l1.4,1.4 c0.4,0.4,1,0.4,1.4,0C6.8,19.4,6.8,18.8,6.4,18.4z"/></svg>
-  </button>
-
-  <div class="content-area">
-    <h1>Motahareh Hozhabr Yousefi</h1>
-    <p>A detail-oriented engineer currently studying International Business and Logistics. My passion for Artificial Intelligence and new technologies helps me thrive and be creative.</p>
-
-    <!-- 2x2 Navigation Grid -->
-    <div class="nav-grid">
-        <a href="about.html" class="nav-btn">
-            <h2>About Me</h2>
-            <p>Learn about my profile and background</p>
-        </a>
-        <a href="resume.html" class="nav-btn">
-            <h2>My Resume</h2>
-            <p>View my experience and education</p>
-        </a>
-        <a href="projects.html" class="nav-btn">
-            <h2>Projects</h2>
-            <p>Explore my work and projects</p>
-        </a>
-        <a href="contact.html" class="nav-btn">
-            <h2>Contact Me</h2>
-            <p>Get in touch with me</p>
-        </a>
-    </div>
-  </div>
-
-  <footer>
-    <p>Connect with me:</p>
-    <a href="https://www.linkedin.com/in/motahareh-hozhabr-yousefi-aa1879326/" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
-    <a href="mailto:motahareh.hozhabryousefi.mh@gmail.com">Email</a> |
-    <a href="https://github.com/MHozhabr" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <p style="margin-top: 20px;">&copy; 2025 Motahareh Hozhabr Yousefi. All rights reserved.</p>
-  </footer>
-
-  <script>
-    // --- Dark Mode Toggle Script with SVG ---
-    const toggleButton = document.getElementById('theme-toggle');
-    const body = document.body;
-
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-    // --- Ensure Light Mode is Default ---
-    // Apply dark mode only if explicitly saved or if no preference is saved BUT system prefers dark
-    if (savedTheme === 'dark' || (!savedTheme && prefersDarkScheme.matches)) {
-        body.classList.add('dark-mode');
-        // Icon visibility is controlled by CSS based on .dark-mode class
-    }
-    // In all other cases (no saved pref & system light/not set, or saved 'light'), light mode is used by default.
-    // CSS handles showing the moon icon for light mode by default.
-
-    toggleButton.addEventListener('click', () => {
-        body.classList.toggle('dark-mode');
-        // The CSS rules (`.dark-mode #sun-icon`, etc.) control which SVG is displayed.
-        if (body.classList.contains('dark-mode')) {
-            localStorage.setItem('theme', 'dark');
-        } else {
-            localStorage.setItem('theme', 'light');
-        }
-    });
-    // --- End Dark Mode Toggle Script with SVG ---
-  </script>
-
+<footer>
+<p>Connect with me:</p>
+<p><a href="https://www.linkedin.com/in/motahareh-hozhabr-yousefi-aa1879326/" target="_blank" rel="noopener noreferrer">LinkedIn</a> | <a href="mailto:motahareh.hozhabryousefi.mh@gmail.com">Email</a> | <a href="https://github.com/MHozhabr" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+<p style="margin-top:16px">&copy; 2026 Motahareh Hozhabr Yousefi. All rights reserved.</p>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
