@@ -22,7 +22,7 @@
         for (var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
         var url = URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
         var a = document.createElement('a');
-        a.href=url; a.download='motahareh-hozhabr-yousefi-resume.pdf'; a.click();
+        a.href=url; a.download='Motahareh Hozhabr Yousefi Resume.pdf'; a.click();
         setTimeout(function(){URL.revokeObjectURL(url);},4000);
       }).catch(function(){ window.location.href='motahareh-hozhabr-yousefi-resume.pdf.b64'; });
     });
